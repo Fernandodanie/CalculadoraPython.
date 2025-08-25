@@ -69,17 +69,41 @@ def abrir_resta():
 
     ttk.Button(ventana_resta, text="Calcular", command=calcular).pack(pady=10)
 
+def abrir_multiplicacion():
+    ventana_multi = tk.Toplevel()
+    ventana_multi.title("Multiplicación")
+    ventana_multi.configure(bg="#f5f5dc")
+    centrar_ventana(ventana_multi, 320, 200)
+
+    tk.Label(ventana_multi, text="Valor 1:", bg="#f5f5dc").pack(pady=5)
+    entrada1 = ttk.Entry(ventana_multi)
+    entrada1.pack(pady=5)
+
+    tk.Label(ventana_multi, text="Valor 2:", bg="#f5f5dc").pack(pady=5)
+    entrada2 = ttk.Entry(ventana_multi)
+    entrada2.pack(pady=5)
+
+    def calcular():
+        try:
+            resultado = float(entrada1.get()) * float(entrada2.get())
+            ventana_multi.destroy()
+            mostrar_resultado(resultado)
+        except:
+            mostrar_resultado("Error")
+
+    ttk.Button(ventana_multi, text="Calcular", command=calcular).pack(pady=10)
+
 ventana = tk.Tk()
 ventana.title("Calculadora")
-ventana.configure(bg="#f5f5dc")  # Fondo crema también en la ventana principal
-centrar_ventana(ventana, 260, 360)  # tamaño más compacto
+ventana.configure(bg="#f5f5dc")
+centrar_ventana(ventana, 260, 360)
 
 frame = tk.Frame(ventana, bg="#f5f5dc")
 frame.pack(expand=True, fill="both", padx=20, pady=20)
 
 colores = ["#f5deb3", "#deb887", "#d2b48c", "#e6d8ad", "#f0e68c", "#fffacd"]
 simbolos = ["+", "-", "*", "/", "%", "^"]
-acciones = [abrir_suma, abrir_resta, None, None, None, None]
+acciones = [abrir_suma, abrir_resta, abrir_multiplicacion, None, None, None]
 
 for i in range(3):
     for j in range(2):
